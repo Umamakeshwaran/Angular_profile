@@ -1,4 +1,6 @@
 # Creates an Angular project next to this folder, copies the site source into it, and starts it.
+# Use  .\setup.ps1 -Build  to build once (output in dist/) instead of starting the dev server.
+param([switch]$Build)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $parent = Split-Path -Parent $here
@@ -19,4 +21,4 @@ Remove-Item (Join-Path $project 'src\app\*') -Recurse -Force
 Copy-Item (Join-Path $here 'src\*') (Join-Path $project 'src') -Recurse -Force
 
 Set-Location $project
-npm start
+if ($Build) { npm run build } else { npm start }

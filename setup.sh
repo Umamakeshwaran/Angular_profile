@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Creates an Angular project next to this folder, copies the site source into it, and starts it.
+# Use "bash setup.sh --build" to build once (output in dist/) instead of starting the dev server.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 parent="$(dirname "$here")"
@@ -21,4 +22,8 @@ rm -rf "$project"/src/app/*
 cp -R "$here"/src/. "$project"/src/
 
 cd "$project"
-npm start
+if [ "${1:-}" = "--build" ]; then
+  npm run build
+else
+  npm start
+fi

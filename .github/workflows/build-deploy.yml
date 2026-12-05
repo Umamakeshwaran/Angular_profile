@@ -1,0 +1,61 @@
+name: Build and deploy
+
+# Runs whenever the application changes on main (or when started by hand).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'setup.sh'
+      - 'setup.ps1'
+      - '.github/workflows/build-deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: build-deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: umamakesh-profile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # setup.sh creates ../umamakesh-profile-app, copies src/ into it and builds it.
+      - name: Run setup (create Angular project and build)
+        working-directory: umamakesh-profile
+        run: bash setup.sh --build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: umamakesh-profile-app/dist/umamakesh-profile-app/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Only deploys when the INSTABOX_SSH_USER secret exists (Settings > Secrets and variables > Actions).
+    env:
+      INSTABOX_SSH_USER: ${{ secrets.INSTABOX_SSH_USER }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+
+      - name: Upload to InstaBox
+        if: env.INSTABOX_SSH_USER != ''
+        run: |
+          scp -P 2222 -o StrictHostKeyChecking=accept-new -r site/* "$INSTABOX_SSH_USER@ssh.instabox.sh:site/"
+
+      - name: Start the server if it is not running
+        if: env.INSTABOX_SSH_USER != ''
+        run: |
+          ssh -p 2222 -o StrictHostKeyChecking=accept-new "$INSTABOX_SSH_USER@ssh.instabox.sh" \
+            "curl -s -o /dev/null http://localhost:8080 || (cd site && (nohup npx --yes serve -s -l 8080 . > serve.log 2>&1 &)); sleep 8; curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080"
