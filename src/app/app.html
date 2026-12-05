@@ -1,0 +1,45 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/personal/self-intro" aria-label="Umamakeshwaran R, home">
+      <span class="brand-mark" aria-hidden="true">UR</span>
+      <span class="brand-text">
+        <strong>{{ site.name }}</strong>
+        <small>{{ site.shortRole }}</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      @for (tab of tabs; track tab.path) {
+        <a class="nav-tab" [routerLink]="tab.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+          <app-icon [name]="tab.icon" />
+          <span>{{ tab.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="icon-btn"
+      (click)="theme.toggle()"
+      [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+    >
+      @if (theme.isDark()) {
+        <app-icon name="sun" />
+      } @else {
+        <app-icon name="moon" />
+      }
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; {{ year }} {{ site.name }}</p>
+  </div>
+</footer>

@@ -1,0 +1,67 @@
+<div class="container page">
+  <header class="page-head reveal">
+    <p class="eyebrow">Let's talk</p>
+    <h1 class="page-title">Contact</h1>
+    <p class="page-lead">Whether it is about Azure platforms, SRE practices or just to say hello, I would be glad to hear from you.</p>
+  </header>
+
+  <div class="contact-grid">
+    <article class="card contact-card reveal">
+      <span class="contact-icon"><app-icon name="phone" /></span>
+      <h2 class="card-title">Phone</h2>
+      <p class="contact-value">{{ contact.phone }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" [href]="contact.phoneHref">Call</a>
+        <button type="button" class="btn btn-ghost" (click)="copy('phone')">
+          @if (copied() === 'phone') {
+            <app-icon name="check" /> Copied
+          } @else {
+            <app-icon name="copy" /> Copy
+          }
+        </button>
+      </div>
+    </article>
+
+    <article class="card contact-card reveal">
+      <span class="contact-icon"><app-icon name="mail" /></span>
+      <h2 class="card-title">Email</h2>
+      <p class="contact-value">{{ contact.email }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" [href]="contact.emailHref">Send an email</a>
+        <button type="button" class="btn btn-ghost" (click)="copy('email')">
+          @if (copied() === 'email') {
+            <app-icon name="check" /> Copied
+          } @else {
+            <app-icon name="copy" /> Copy
+          }
+        </button>
+      </div>
+    </article>
+
+    <article class="card contact-card reveal">
+      <span class="contact-icon"><app-icon name="globe" /></span>
+      <h2 class="card-title">Website</h2>
+      <p class="contact-value">{{ contact.websiteLabel }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" [href]="contact.websiteHref" target="_blank" rel="noopener noreferrer">Visit site</a>
+      </div>
+    </article>
+
+    <article class="card contact-card reveal">
+      <span class="contact-icon"><app-icon name="map-pin" /></span>
+      <h2 class="card-title">Based in</h2>
+      <p class="contact-value">{{ contact.location }}</p>
+    </article>
+  </div>
+
+  <section class="section" aria-labelledby="topics-title">
+    <h2 id="topics-title" class="section-title">Happy to talk about</h2>
+    <ul class="chips">
+      @for (topic of topics; track topic) {
+        <li class="chip">{{ topic }}</li>
+      }
+    </ul>
+  </section>
+
+  <p class="sr-only" role="status" aria-live="polite">{{ status() }}</p>
+</div>

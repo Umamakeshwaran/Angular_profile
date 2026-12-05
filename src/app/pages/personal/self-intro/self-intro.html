@@ -1,0 +1,128 @@
+<div class="intro">
+  <!-- Hero -->
+  <section class="hero reveal" aria-labelledby="intro-title">
+    <div class="hero-avatar" aria-hidden="true"><span>UR</span></div>
+    <div class="hero-body">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1 id="intro-title" class="hero-name">{{ profile.name }}</h1>
+      <p class="hero-role">{{ profile.role }}</p>
+
+      @for (paragraph of profile.intro; track paragraph) {
+        <p class="hero-text">{{ paragraph }}</p>
+      }
+
+      <ul class="chips" aria-label="Quick facts">
+        @for (fact of profile.quickFacts; track fact) {
+          <li class="chip">{{ fact }}</li>
+        }
+      </ul>
+
+      <div class="actions">
+        <a class="btn btn-primary" routerLink="/contact">Get in touch <app-icon name="arrow-right" /></a>
+        <a class="btn btn-ghost" routerLink="/family">About my family</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="section" aria-labelledby="impact-title">
+    <h2 id="impact-title" class="section-title">Impact in numbers</h2>
+    <ul class="stats">
+      @for (stat of profile.stats; track stat.label) {
+        <li class="stat">
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- What I do -->
+  <section class="section" aria-labelledby="focus-title">
+    <h2 id="focus-title" class="section-title">What I do</h2>
+    <div class="pillars">
+      @for (pillar of profile.pillars; track pillar.title) {
+        <article class="card pillar">
+          <span class="pillar-icon"><app-icon [name]="pillar.icon" /></span>
+          <h3 class="card-title">{{ pillar.title }}</h3>
+          <p class="card-text">{{ pillar.text }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Career journey -->
+  <section class="section" aria-labelledby="journey-title">
+    <h2 id="journey-title" class="section-title">Career journey</h2>
+    <ol class="timeline">
+      @for (job of profile.experience; track job.company) {
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card job">
+            <header class="job-head">
+              <div>
+                <h3 class="job-title">{{ job.title }}</h3>
+                <p class="job-company">{{ job.company }}</p>
+              </div>
+              <p class="job-dates">{{ job.dates }}</p>
+            </header>
+            <ul class="bullets">
+              @for (point of job.highlights; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          </article>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- Toolbox -->
+  <section class="section" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title">Toolbox</h2>
+    <div class="skills-grid">
+      @for (group of profile.skills; track group.group) {
+        <article class="card skill-card">
+          <h3 class="card-title">{{ group.group }}</h3>
+          <ul class="chips">
+            @for (skill of group.items; track skill) {
+              <li class="chip chip-sm">{{ skill }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="section" aria-labelledby="creds-title">
+    <h2 id="creds-title" class="section-title">Certifications and education</h2>
+    <div class="creds">
+      <article class="card cred-card">
+        <h3 class="card-title"><app-icon name="award" /> Certifications</h3>
+        <ul class="cred-list">
+          @for (item of profile.certifications; track item.title) {
+            <li>
+              <span class="cred-title">{{ item.title }}</span>
+              @if (item.when) {
+                <span class="cred-meta">{{ item.when }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article class="card cred-card">
+        <h3 class="card-title"><app-icon name="graduation-cap" /> Education</h3>
+        <ul class="cred-list">
+          @for (item of profile.education; track item.title) {
+            <li>
+              <span class="cred-title">{{ item.title }}</span>
+              <span class="cred-meta">{{ item.issuer }} &middot; {{ item.when }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+</div>

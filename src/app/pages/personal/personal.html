@@ -1,0 +1,9 @@
+<div class="container page">
+  <nav class="subtabs" aria-label="Personal sections">
+    @for (tab of subtabs; track tab.path) {
+      <a class="subtab" [routerLink]="tab.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ tab.label }}</a>
+    }
+  </nav>
+
+  <router-outlet />
+</div>

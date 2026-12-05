@@ -1,0 +1,21 @@
+<div class="container page">
+  <header class="page-head reveal">
+    <p class="eyebrow">Family</p>
+    <h1 class="page-title">My family</h1>
+    <p class="page-lead">{{ intro }}</p>
+  </header>
+
+  <div class="family-grid">
+    @for (member of members; track member.relation + (member.name ?? '')) {
+      <article class="card family-card reveal">
+        <span class="family-icon"><app-icon [name]="member.icon" /></span>
+        <p class="family-relation">{{ member.relation }}</p>
+        @if (member.name) {
+          <h2 class="card-title">{{ member.name }}</h2>
+        }
+        <p class="family-role">{{ member.role }}</p>
+        <p class="card-text">{{ member.about }}</p>
+      </article>
+    }
+  </div>
+</div>
