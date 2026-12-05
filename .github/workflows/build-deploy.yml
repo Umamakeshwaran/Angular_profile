@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'public/**'
       - 'setup.sh'
       - 'setup.ps1'
       - '.github/workflows/build-deploy.yml'

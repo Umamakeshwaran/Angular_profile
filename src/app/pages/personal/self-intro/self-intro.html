@@ -1,7 +1,9 @@
 <div class="intro">
   <!-- Hero -->
   <section class="hero reveal" aria-labelledby="intro-title">
-    <div class="hero-avatar" aria-hidden="true"><span>UR</span></div>
+    <div class="hero-avatar">
+      <img src="profile.jpg" width="480" height="480" alt="Portrait of {{ profile.name }}" fetchpriority="high" />
+    </div>
     <div class="hero-body">
       <p class="eyebrow">Hello, I'm</p>
       <h1 id="intro-title" class="hero-name">{{ profile.name }}</h1>

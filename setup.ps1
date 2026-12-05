@@ -19,6 +19,10 @@ if (-not (Test-Path $project)) {
 # Replace the generated starter files with this site's source.
 Remove-Item (Join-Path $project 'src\app\*') -Recurse -Force
 Copy-Item (Join-Path $here 'src\*') (Join-Path $project 'src') -Recurse -Force
+if (Test-Path (Join-Path $here 'public')) {
+  New-Item -ItemType Directory -Force (Join-Path $project 'public') | Out-Null
+  Copy-Item (Join-Path $here 'public\*') (Join-Path $project 'public') -Recurse -Force
+}
 
 Set-Location $project
 if ($Build) { npm run build } else { npm start }

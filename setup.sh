@@ -20,6 +20,10 @@ fi
 # Replace the generated starter files with this site's source.
 rm -rf "$project"/src/app/*
 cp -R "$here"/src/. "$project"/src/
+if [ -d "$here/public" ]; then
+  mkdir -p "$project/public"
+  cp -R "$here"/public/. "$project"/public/
+fi
 
 cd "$project"
 if [ "${1:-}" = "--build" ]; then
