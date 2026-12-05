@@ -1,9 +1,12 @@
 <div class="container page">
-  <nav class="subtabs" aria-label="Personal sections">
-    @for (tab of subtabs; track tab.path) {
-      <a class="subtab" [routerLink]="tab.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ tab.label }}</a>
-    }
-  </nav>
+  <!-- The sub-tab bar only appears once there is more than one sub-tab. -->
+  @if (subtabs.length > 1) {
+    <nav class="subtabs" aria-label="Personal sections">
+      @for (tab of subtabs; track tab.path) {
+        <a class="subtab" [routerLink]="tab.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ tab.label }}</a>
+      }
+    </nav>
+  }
 
   <router-outlet />
 </div>
