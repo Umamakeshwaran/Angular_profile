@@ -55,8 +55,8 @@ jobs:
         run: |
           scp -P 2222 -o StrictHostKeyChecking=accept-new -r site/* "$INSTABOX_SSH_USER@ssh.instabox.sh:site/"
 
-      - name: Start the server if it is not running
+      - name: Start the server on port 3000 if it is not running
         if: env.INSTABOX_SSH_USER != ''
         run: |
           ssh -p 2222 -o StrictHostKeyChecking=accept-new "$INSTABOX_SSH_USER@ssh.instabox.sh" \
-            "curl -s -o /dev/null http://localhost:8080 || (cd site && (nohup npx --yes serve -s -l 8080 . > serve.log 2>&1 &)); sleep 8; curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080"
+            "curl -s -o /dev/null http://localhost:3000 || (pkill -f 'serve -s' ; cd site && (nohup npx --yes serve -s -l 3000 . > serve.log 2>&1 &)); sleep 8; curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000"
